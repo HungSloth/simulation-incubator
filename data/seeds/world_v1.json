@@ -1,0 +1,363 @@
+{
+  "regions": [
+    {"id": "north", "name": "North"},
+    {"id": "south", "name": "South"}
+  ],
+  "items": [
+    {
+      "id": "grain",
+      "name": "Grain",
+      "category": "raw",
+      "essential": true,
+      "base_price": 9.0,
+      "attributes": {"quality": 40, "reliability": 60}
+    },
+    {
+      "id": "flour",
+      "name": "Flour",
+      "category": "intermediate",
+      "essential": true,
+      "base_price": 14.0,
+      "attributes": {"quality": 45, "reliability": 65}
+    },
+    {
+      "id": "bread",
+      "name": "Bread",
+      "category": "consumer",
+      "essential": true,
+      "base_price": 22.0,
+      "attributes": {"quality": 55, "reliability": 75}
+    },
+    {
+      "id": "leather",
+      "name": "Leather",
+      "category": "raw",
+      "essential": false,
+      "base_price": 24.0,
+      "attributes": {"quality": 58, "durability": 55, "reliability": 60}
+    },
+    {
+      "id": "rubber",
+      "name": "Rubber",
+      "category": "raw",
+      "essential": false,
+      "base_price": 18.0,
+      "attributes": {"quality": 52, "durability": 50, "reliability": 62}
+    },
+    {
+      "id": "steel",
+      "name": "Steel",
+      "category": "raw",
+      "essential": false,
+      "base_price": 30.0,
+      "attributes": {"quality": 70, "durability": 72, "reliability": 66}
+    },
+    {
+      "id": "work_boots",
+      "name": "Work Boots",
+      "category": "consumer",
+      "essential": false,
+      "base_price": 92.0,
+      "attributes": {
+        "quality": 72,
+        "durability": 78,
+        "style": 42,
+        "safety_rating": 74,
+        "reliability": 70
+      }
+    }
+  ],
+  "recipes": [
+    {
+      "id": "grain_farming",
+      "facility_type": "farm",
+      "output_item": "grain",
+      "output_quantity": 14.0,
+      "inputs": {},
+      "labor_pool": "agriculture",
+      "labor_hours": 12.0,
+      "base_operating_cost": 18.0
+    },
+    {
+      "id": "flour_milling",
+      "facility_type": "mill",
+      "output_item": "flour",
+      "output_quantity": 12.0,
+      "inputs": {"grain": 16.0},
+      "labor_pool": "processing",
+      "labor_hours": 10.0,
+      "base_operating_cost": 26.0
+    },
+    {
+      "id": "bread_baking",
+      "facility_type": "bakery",
+      "output_item": "bread",
+      "output_quantity": 18.0,
+      "inputs": {"flour": 12.0},
+      "labor_pool": "services",
+      "labor_hours": 11.0,
+      "base_operating_cost": 30.0
+    },
+    {
+      "id": "leather_processing",
+      "facility_type": "tannery",
+      "output_item": "leather",
+      "output_quantity": 8.0,
+      "inputs": {},
+      "labor_pool": "processing",
+      "labor_hours": 11.0,
+      "base_operating_cost": 28.0
+    },
+    {
+      "id": "rubber_processing",
+      "facility_type": "rubber_plant",
+      "output_item": "rubber",
+      "output_quantity": 9.0,
+      "inputs": {},
+      "labor_pool": "processing",
+      "labor_hours": 10.0,
+      "base_operating_cost": 25.0
+    },
+    {
+      "id": "steel_processing",
+      "facility_type": "steel_foundry",
+      "output_item": "steel",
+      "output_quantity": 8.0,
+      "inputs": {},
+      "labor_pool": "manufacturing",
+      "labor_hours": 12.0,
+      "base_operating_cost": 32.0
+    },
+    {
+      "id": "boot_manufacturing",
+      "facility_type": "boot_factory",
+      "output_item": "work_boots",
+      "output_quantity": 6.0,
+      "inputs": {"leather": 7.0, "rubber": 4.0, "steel": 3.0},
+      "labor_pool": "manufacturing",
+      "labor_hours": 13.0,
+      "base_operating_cost": 36.0
+    }
+  ],
+  "companies": [
+    {"id": "cmp_north_farm_anchor", "name": "North Grain Cooperative", "region": "north", "sector": "grain", "cash": 2400.0, "anchor": true, "facility_id": "fac_north_farm_anchor"},
+    {"id": "cmp_north_farm_2", "name": "Cedar Plains Farm", "region": "north", "sector": "grain", "cash": 1900.0, "anchor": false, "facility_id": "fac_north_farm_2"},
+    {"id": "cmp_north_mill_anchor", "name": "North River Milling", "region": "north", "sector": "flour", "cash": 2200.0, "anchor": true, "facility_id": "fac_north_mill_anchor"},
+    {"id": "cmp_north_bakery_anchor", "name": "Harbor Bread Works", "region": "north", "sector": "bread", "cash": 2300.0, "anchor": true, "facility_id": "fac_north_bakery_anchor"},
+    {"id": "cmp_north_bakery_2", "name": "Morning Oven North", "region": "north", "sector": "bread", "cash": 1700.0, "anchor": false, "facility_id": "fac_north_bakery_2"},
+    {"id": "cmp_north_tannery", "name": "North Hide Processing", "region": "north", "sector": "leather", "cash": 2100.0, "anchor": false, "facility_id": "fac_north_tannery"},
+    {"id": "cmp_north_rubber", "name": "North Rubber Works", "region": "north", "sector": "rubber", "cash": 2000.0, "anchor": false, "facility_id": "fac_north_rubber"},
+    {"id": "cmp_north_steel", "name": "North Steel Foundry", "region": "north", "sector": "steel", "cash": 2150.0, "anchor": false, "facility_id": "fac_north_steel"},
+    {"id": "cmp_north_boots", "name": "North Field Boots", "region": "north", "sector": "work_boots", "cash": 2250.0, "anchor": false, "facility_id": "fac_north_boots"},
+
+    {"id": "cmp_south_farm_anchor", "name": "South Valley Grain", "region": "south", "sector": "grain", "cash": 2400.0, "anchor": true, "facility_id": "fac_south_farm_anchor"},
+    {"id": "cmp_south_farm_2", "name": "Golden Acre South", "region": "south", "sector": "grain", "cash": 1900.0, "anchor": false, "facility_id": "fac_south_farm_2"},
+    {"id": "cmp_south_mill_anchor", "name": "South Stone Milling", "region": "south", "sector": "flour", "cash": 2200.0, "anchor": true, "facility_id": "fac_south_mill_anchor"},
+    {"id": "cmp_south_bakery_anchor", "name": "South Daily Bread", "region": "south", "sector": "bread", "cash": 2300.0, "anchor": true, "facility_id": "fac_south_bakery_anchor"},
+    {"id": "cmp_south_bakery_2", "name": "Morning Oven South", "region": "south", "sector": "bread", "cash": 1700.0, "anchor": false, "facility_id": "fac_south_bakery_2"},
+    {"id": "cmp_south_tannery", "name": "Southern Hide Co", "region": "south", "sector": "leather", "cash": 2100.0, "anchor": false, "facility_id": "fac_south_tannery"},
+    {"id": "cmp_south_rubber", "name": "Southern Rubber Works", "region": "south", "sector": "rubber", "cash": 2000.0, "anchor": false, "facility_id": "fac_south_rubber"},
+    {"id": "cmp_south_steel", "name": "Southern Steel Foundry", "region": "south", "sector": "steel", "cash": 2150.0, "anchor": false, "facility_id": "fac_south_steel"},
+    {"id": "cmp_south_boots", "name": "South Ridge Boots", "region": "south", "sector": "work_boots", "cash": 2250.0, "anchor": false, "facility_id": "fac_south_boots"}
+  ],
+  "facilities": [
+    {"id": "fac_north_farm_anchor", "company_id": "cmp_north_farm_anchor", "region": "north", "facility_type": "farm", "recipe_id": "grain_farming", "capacity": 8.0, "operating_cost": 55.0},
+    {"id": "fac_north_farm_2", "company_id": "cmp_north_farm_2", "region": "north", "facility_type": "farm", "recipe_id": "grain_farming", "capacity": 6.0, "operating_cost": 48.0},
+    {"id": "fac_north_mill_anchor", "company_id": "cmp_north_mill_anchor", "region": "north", "facility_type": "mill", "recipe_id": "flour_milling", "capacity": 7.0, "operating_cost": 60.0},
+    {"id": "fac_north_bakery_anchor", "company_id": "cmp_north_bakery_anchor", "region": "north", "facility_type": "bakery", "recipe_id": "bread_baking", "capacity": 8.0, "operating_cost": 62.0},
+    {"id": "fac_north_bakery_2", "company_id": "cmp_north_bakery_2", "region": "north", "facility_type": "bakery", "recipe_id": "bread_baking", "capacity": 5.0, "operating_cost": 52.0},
+    {"id": "fac_north_tannery", "company_id": "cmp_north_tannery", "region": "north", "facility_type": "tannery", "recipe_id": "leather_processing", "capacity": 5.0, "operating_cost": 54.0},
+    {"id": "fac_north_rubber", "company_id": "cmp_north_rubber", "region": "north", "facility_type": "rubber_plant", "recipe_id": "rubber_processing", "capacity": 5.0, "operating_cost": 52.0},
+    {"id": "fac_north_steel", "company_id": "cmp_north_steel", "region": "north", "facility_type": "steel_foundry", "recipe_id": "steel_processing", "capacity": 5.0, "operating_cost": 56.0},
+    {"id": "fac_north_boots", "company_id": "cmp_north_boots", "region": "north", "facility_type": "boot_factory", "recipe_id": "boot_manufacturing", "capacity": 5.0, "operating_cost": 58.0},
+
+    {"id": "fac_south_farm_anchor", "company_id": "cmp_south_farm_anchor", "region": "south", "facility_type": "farm", "recipe_id": "grain_farming", "capacity": 8.0, "operating_cost": 55.0},
+    {"id": "fac_south_farm_2", "company_id": "cmp_south_farm_2", "region": "south", "facility_type": "farm", "recipe_id": "grain_farming", "capacity": 6.0, "operating_cost": 48.0},
+    {"id": "fac_south_mill_anchor", "company_id": "cmp_south_mill_anchor", "region": "south", "facility_type": "mill", "recipe_id": "flour_milling", "capacity": 7.0, "operating_cost": 60.0},
+    {"id": "fac_south_bakery_anchor", "company_id": "cmp_south_bakery_anchor", "region": "south", "facility_type": "bakery", "recipe_id": "bread_baking", "capacity": 8.0, "operating_cost": 62.0},
+    {"id": "fac_south_bakery_2", "company_id": "cmp_south_bakery_2", "region": "south", "facility_type": "bakery", "recipe_id": "bread_baking", "capacity": 5.0, "operating_cost": 52.0},
+    {"id": "fac_south_tannery", "company_id": "cmp_south_tannery", "region": "south", "facility_type": "tannery", "recipe_id": "leather_processing", "capacity": 5.0, "operating_cost": 54.0},
+    {"id": "fac_south_rubber", "company_id": "cmp_south_rubber", "region": "south", "facility_type": "rubber_plant", "recipe_id": "rubber_processing", "capacity": 5.0, "operating_cost": 52.0},
+    {"id": "fac_south_steel", "company_id": "cmp_south_steel", "region": "south", "facility_type": "steel_foundry", "recipe_id": "steel_processing", "capacity": 5.0, "operating_cost": 56.0},
+    {"id": "fac_south_boots", "company_id": "cmp_south_boots", "region": "south", "facility_type": "boot_factory", "recipe_id": "boot_manufacturing", "capacity": 5.0, "operating_cost": 58.0}
+  ],
+  "inventories": [
+    {"owner_id": "cmp_north_farm_anchor", "facility_id": "fac_north_farm_anchor", "item_id": "grain", "quantity": 60.0, "average_cost": 8.0},
+    {"owner_id": "cmp_north_farm_2", "facility_id": "fac_north_farm_2", "item_id": "grain", "quantity": 40.0, "average_cost": 8.0},
+    {"owner_id": "cmp_north_mill_anchor", "facility_id": "fac_north_mill_anchor", "item_id": "grain", "quantity": 80.0, "average_cost": 9.0},
+    {"owner_id": "cmp_north_mill_anchor", "facility_id": "fac_north_mill_anchor", "item_id": "flour", "quantity": 55.0, "average_cost": 13.0},
+    {"owner_id": "cmp_north_bakery_anchor", "facility_id": "fac_north_bakery_anchor", "item_id": "flour", "quantity": 65.0, "average_cost": 14.0},
+    {"owner_id": "cmp_north_bakery_anchor", "facility_id": "fac_north_bakery_anchor", "item_id": "bread", "quantity": 90.0, "average_cost": 21.0},
+    {"owner_id": "cmp_north_bakery_2", "facility_id": "fac_north_bakery_2", "item_id": "flour", "quantity": 42.0, "average_cost": 14.0},
+    {"owner_id": "cmp_north_bakery_2", "facility_id": "fac_north_bakery_2", "item_id": "bread", "quantity": 55.0, "average_cost": 22.0},
+    {"owner_id": "cmp_north_tannery", "facility_id": "fac_north_tannery", "item_id": "leather", "quantity": 32.0, "average_cost": 22.0},
+    {"owner_id": "cmp_north_rubber", "facility_id": "fac_north_rubber", "item_id": "rubber", "quantity": 30.0, "average_cost": 17.0},
+    {"owner_id": "cmp_north_steel", "facility_id": "fac_north_steel", "item_id": "steel", "quantity": 28.0, "average_cost": 28.0},
+    {"owner_id": "cmp_north_boots", "facility_id": "fac_north_boots", "item_id": "leather", "quantity": 24.0, "average_cost": 24.0},
+    {"owner_id": "cmp_north_boots", "facility_id": "fac_north_boots", "item_id": "rubber", "quantity": 18.0, "average_cost": 18.0},
+    {"owner_id": "cmp_north_boots", "facility_id": "fac_north_boots", "item_id": "steel", "quantity": 16.0, "average_cost": 30.0},
+    {"owner_id": "cmp_north_boots", "facility_id": "fac_north_boots", "item_id": "work_boots", "quantity": 18.0, "average_cost": 88.0},
+
+    {"owner_id": "cmp_south_farm_anchor", "facility_id": "fac_south_farm_anchor", "item_id": "grain", "quantity": 60.0, "average_cost": 8.0},
+    {"owner_id": "cmp_south_farm_2", "facility_id": "fac_south_farm_2", "item_id": "grain", "quantity": 40.0, "average_cost": 8.0},
+    {"owner_id": "cmp_south_mill_anchor", "facility_id": "fac_south_mill_anchor", "item_id": "grain", "quantity": 80.0, "average_cost": 9.0},
+    {"owner_id": "cmp_south_mill_anchor", "facility_id": "fac_south_mill_anchor", "item_id": "flour", "quantity": 55.0, "average_cost": 13.0},
+    {"owner_id": "cmp_south_bakery_anchor", "facility_id": "fac_south_bakery_anchor", "item_id": "flour", "quantity": 65.0, "average_cost": 14.0},
+    {"owner_id": "cmp_south_bakery_anchor", "facility_id": "fac_south_bakery_anchor", "item_id": "bread", "quantity": 90.0, "average_cost": 21.0},
+    {"owner_id": "cmp_south_bakery_2", "facility_id": "fac_south_bakery_2", "item_id": "flour", "quantity": 42.0, "average_cost": 14.0},
+    {"owner_id": "cmp_south_bakery_2", "facility_id": "fac_south_bakery_2", "item_id": "bread", "quantity": 55.0, "average_cost": 22.0},
+    {"owner_id": "cmp_south_tannery", "facility_id": "fac_south_tannery", "item_id": "leather", "quantity": 32.0, "average_cost": 22.0},
+    {"owner_id": "cmp_south_rubber", "facility_id": "fac_south_rubber", "item_id": "rubber", "quantity": 30.0, "average_cost": 17.0},
+    {"owner_id": "cmp_south_steel", "facility_id": "fac_south_steel", "item_id": "steel", "quantity": 28.0, "average_cost": 28.0},
+    {"owner_id": "cmp_south_boots", "facility_id": "fac_south_boots", "item_id": "leather", "quantity": 24.0, "average_cost": 24.0},
+    {"owner_id": "cmp_south_boots", "facility_id": "fac_south_boots", "item_id": "rubber", "quantity": 18.0, "average_cost": 18.0},
+    {"owner_id": "cmp_south_boots", "facility_id": "fac_south_boots", "item_id": "steel", "quantity": 16.0, "average_cost": 30.0},
+    {"owner_id": "cmp_south_boots", "facility_id": "fac_south_boots", "item_id": "work_boots", "quantity": 18.0, "average_cost": 88.0}
+  ],
+  "consumer_cohorts": [
+    {
+      "id": "cohort_north_households",
+      "region": "north",
+      "kind": "household",
+      "population": 900.0,
+      "demand": {"bread": 95.0, "work_boots": 4.0},
+      "preference_weights": {
+        "price": 0.65,
+        "quality": 0.20,
+        "durability": 0.30,
+        "style": 0.12,
+        "safety_rating": 0.10,
+        "reliability": 0.45
+      }
+    },
+    {
+      "id": "cohort_north_workers",
+      "region": "north",
+      "kind": "worker",
+      "population": 420.0,
+      "demand": {"bread": 52.0, "work_boots": 7.0},
+      "preference_weights": {
+        "price": 0.55,
+        "quality": 0.18,
+        "durability": 0.45,
+        "style": 0.18,
+        "safety_rating": 0.22,
+        "reliability": 0.48
+      }
+    },
+    {
+      "id": "cohort_south_households",
+      "region": "south",
+      "kind": "household",
+      "population": 900.0,
+      "demand": {"bread": 95.0, "work_boots": 4.0},
+      "preference_weights": {
+        "price": 0.65,
+        "quality": 0.20,
+        "durability": 0.30,
+        "style": 0.12,
+        "safety_rating": 0.10,
+        "reliability": 0.45
+      }
+    },
+    {
+      "id": "cohort_south_workers",
+      "region": "south",
+      "kind": "worker",
+      "population": 420.0,
+      "demand": {"bread": 52.0, "work_boots": 7.0},
+      "preference_weights": {
+        "price": 0.55,
+        "quality": 0.18,
+        "durability": 0.45,
+        "style": 0.18,
+        "safety_rating": 0.22,
+        "reliability": 0.48
+      }
+    }
+  ],
+  "institutional_demands": [
+    {
+      "id": "inst_north_ppe",
+      "region": "north",
+      "item_id": "work_boots",
+      "units_per_epoch": 9.0,
+      "preference_weights": {
+        "price": 0.45,
+        "quality": 0.15,
+        "durability": 0.55,
+        "style": 0.02,
+        "safety_rating": 0.65,
+        "reliability": 0.60
+      },
+      "minimum_thresholds": {"safety_rating": 68.0, "reliability": 60.0}
+    },
+    {
+      "id": "inst_south_ppe",
+      "region": "south",
+      "item_id": "work_boots",
+      "units_per_epoch": 9.0,
+      "preference_weights": {
+        "price": 0.45,
+        "quality": 0.15,
+        "durability": 0.55,
+        "style": 0.02,
+        "safety_rating": 0.65,
+        "reliability": 0.60
+      },
+      "minimum_thresholds": {"safety_rating": 68.0, "reliability": 60.0}
+    }
+  ],
+  "labor_pools": [
+    {"id": "labor_north_agriculture", "region": "north", "skill": "agriculture", "available_hours": 340.0, "wage": 15.0},
+    {"id": "labor_north_processing", "region": "north", "skill": "processing", "available_hours": 280.0, "wage": 18.0},
+    {"id": "labor_north_manufacturing", "region": "north", "skill": "manufacturing", "available_hours": 260.0, "wage": 22.0},
+    {"id": "labor_north_services", "region": "north", "skill": "services", "available_hours": 260.0, "wage": 17.0},
+    {"id": "labor_south_agriculture", "region": "south", "skill": "agriculture", "available_hours": 340.0, "wage": 15.0},
+    {"id": "labor_south_processing", "region": "south", "skill": "processing", "available_hours": 280.0, "wage": 18.0},
+    {"id": "labor_south_manufacturing", "region": "south", "skill": "manufacturing", "available_hours": 260.0, "wage": 22.0},
+    {"id": "labor_south_services", "region": "south", "skill": "services", "available_hours": 260.0, "wage": 17.0}
+  ],
+  "background_markets": [
+    {
+      "region": "north",
+      "item_id": "bread",
+      "import_price": 28.0,
+      "export_price": 16.0,
+      "minimum_stock": 110.0,
+      "target_stock": 165.0,
+      "maximum_export": 40.0,
+      "critical": true
+    },
+    {
+      "region": "south",
+      "item_id": "bread",
+      "import_price": 28.0,
+      "export_price": 16.0,
+      "minimum_stock": 110.0,
+      "target_stock": 165.0,
+      "maximum_export": 40.0,
+      "critical": true
+    },
+    {
+      "region": "north",
+      "item_id": "work_boots",
+      "import_price": 118.0,
+      "export_price": 76.0,
+      "minimum_stock": 12.0,
+      "target_stock": 20.0,
+      "maximum_export": 8.0,
+      "critical": false
+    },
+    {
+      "region": "south",
+      "item_id": "work_boots",
+      "import_price": 118.0,
+      "export_price": 76.0,
+      "minimum_stock": 12.0,
+      "target_stock": 20.0,
+      "maximum_export": 8.0,
+      "critical": false
+    }
+  ]
+}
