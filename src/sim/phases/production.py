@@ -42,6 +42,8 @@ def execute_production(world: WorldState) -> list[SimEvent]:
             world.accounting.item_produced.get(recipe.output_item_id, 0.0) + plan.planned_output
         )
         world.accounting.facility_outputs[facility.id] = {
+            "recipe_id": recipe.id,
+            "batches": plan.planned_batches,
             "item_id": recipe.output_item_id,
             "quantity": round(plan.planned_output, 4),
             "unit_cost": round(plan.planned_unit_cost, 4),

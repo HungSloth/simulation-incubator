@@ -30,6 +30,7 @@ def run_simulation(world: WorldState, config: SimulationConfig) -> SimulationRes
     metrics: list = []
     snapshots: list[dict[str, object]] = []
     history: list[dict[str, object]] = []
+    world.metrics_history = []
 
     for epoch in range(1, config.epochs + 1):
         world.epoch = epoch

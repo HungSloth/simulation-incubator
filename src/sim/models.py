@@ -237,6 +237,7 @@ class EpochAccounting:
     price_observations_by_region_item: dict[tuple[str, str], list[float]] = field(default_factory=dict)
     facility_outputs: dict[str, dict[str, float]] = field(default_factory=dict)
     region_sales: dict[tuple[str, str], float] = field(default_factory=dict)
+    company_procurements: dict[tuple[str, str], float] = field(default_factory=dict)
 
 
 @dataclass(slots=True)

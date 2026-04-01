@@ -43,7 +43,7 @@ def compute_epoch_metrics(world: WorldState) -> EpochMetrics:
     labor_utilizations = [
         pool.utilization_last_epoch for _, pool in sorted(world.labor_pools.items())
     ]
-    return EpochMetrics(
+    metrics = EpochMetrics(
         epoch=world.epoch,
         bread_avg_price=_avg_price(world, "bread"),
         work_boots_avg_price=_avg_price(world, "work_boots"),
@@ -68,6 +68,8 @@ def compute_epoch_metrics(world: WorldState) -> EpochMetrics:
         work_boots_units_sold=round(world.accounting.item_sold.get("work_boots", 0.0), 4),
         flour_units_sold=round(world.accounting.item_sold.get("flour", 0.0), 4),
     )
+    world.metrics_history.append(metrics)
+    return metrics
 
 
 def capture_snapshot(world: WorldState, metrics: EpochMetrics | None) -> dict[str, object]:
@@ -118,6 +120,11 @@ def capture_snapshot(world: WorldState, metrics: EpochMetrics | None) -> dict[st
     snapshot = {
         "epoch": world.epoch,
         "metrics": dataclass_to_dict(metrics) if metrics is not None else None,
+        "recipes": {
+            recipe_id: dataclass_to_dict(recipe)
+            for recipe_id, recipe in sorted(world.recipes.items())
+        },
+        "accounting": dataclass_to_dict(world.accounting),
         "companies": companies,
         "inventories": inventories,
         "offers": offers,
