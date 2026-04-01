@@ -57,17 +57,45 @@ def _parse_company(company_data: dict[str, Any]) -> Company:
         id=company_data["id"],
         name=company_data["name"],
         region_id=region_id,
+        sector=company_data.get("sector", ""),
         cash=float(company_data["cash"]),
         anchor=bool(company_data.get("anchor", False)),
+        backfill_enabled=bool(company_data.get("backfill_enabled", False)),
         preferred_recipe_id=company_data.get("preferred_recipe_id"),
         markup_by_item={
             key: float(value) for key, value in sorted(company_data.get("markup_by_item", {}).items())
         },
-        sector=company_data.get("sector"),
     )
 
 
-def _parse_facility(facility_data: dict[str, Any], recipes: dict[str, ProductionRecipe]) -> Facility:
+def _resolve_labor_pool_id(
+    labor_pools: dict[str, LaborPool],
+    region_id: str,
+    labor_pool_name: str,
+) -> str:
+    matches = [
+        pool.id
+        for pool in sorted(labor_pools.values(), key=lambda pool: pool.id)
+        if pool.region_id == region_id and pool.name == labor_pool_name
+    ]
+    if not matches:
+        matches = [
+            pool.id
+            for pool in sorted(labor_pools.values(), key=lambda pool: pool.id)
+            if pool.region_id == region_id and labor_pool_name in pool.id
+        ]
+    if not matches:
+        raise ValueError(
+            f"No labor pool found for region={region_id} and labor pool name={labor_pool_name}"
+        )
+    return matches[0]
+
+
+def _parse_facility(
+    facility_data: dict[str, Any],
+    recipes: dict[str, ProductionRecipe],
+    labor_pools: dict[str, LaborPool],
+) -> Facility:
     recipe_id = facility_data["recipe_id"]
     recipe = recipes[recipe_id]
     region_id = facility_data.get("region_id", facility_data.get("region"))
@@ -78,9 +106,9 @@ def _parse_facility(facility_data: dict[str, Any], recipes: dict[str, Production
         company_id=facility_data["company_id"],
         region_id=region_id,
         facility_type=facility_data["facility_type"],
-        capacity_per_epoch=float(facility_data["capacity"]),
+        capacity_per_epoch=int(facility_data["capacity"]),
         operating_cost=float(facility_data.get("operating_cost", 0.0)),
-        labor_pool_id=recipe.labor_pool_id,
+        labor_pool_id=_resolve_labor_pool_id(labor_pools, region_id, recipe.labor_pool_id),
         recipe_ids=[recipe_id],
     )
 
@@ -101,6 +129,7 @@ def _parse_consumer_cohort(cohort_data: dict[str, Any]) -> ConsumerCohort:
     return ConsumerCohort(
         id=cohort_data["id"],
         region_id=region_id,
+        kind=cohort_data.get("kind", "household"),
         population=int(cohort_data["population"]),
         demand_per_epoch={key: float(value) for key, value in sorted(cohort_data["demand"].items())},
         preference_weights={
@@ -120,11 +149,12 @@ def _parse_institutional_demand(demand_data: dict[str, Any]) -> InstitutionalDem
     return InstitutionalDemand(
         id=demand_data["id"],
         region_id=region_id,
-        demand_per_epoch={item_id: float(units)},
+        item_id=item_id,
+        units_per_epoch=float(units),
         preference_weights={
             key: float(value) for key, value in sorted(demand_data["preference_weights"].items())
         },
-        thresholds={
+        minimum_thresholds={
             key: float(value)
             for key, value in sorted(demand_data.get("minimum_thresholds", {}).items())
         },
@@ -158,11 +188,12 @@ def _parse_background_market(market_data: dict[str, Any]) -> BackgroundMarket:
         import_price=float(market_data["import_price"]),
         export_price=float(market_data["export_price"]),
         min_local_supply=float(market_data.get("min_local_supply", market_data.get("minimum_stock", 0.0))),
-        max_desired_inventory=float(
+        target_inventory=float(
             market_data.get("max_desired_inventory", market_data.get("target_stock", 0.0))
         ),
         import_cap=float(market_data.get("import_cap", market_data.get("maximum_import", 0.0) or 0.0)),
         export_cap=float(market_data.get("export_cap", market_data.get("maximum_export", 0.0))),
+        critical=bool(market_data.get("critical", False)),
     )
 
 
@@ -192,6 +223,7 @@ def world_from_seed_data(data: dict[str, Any]) -> WorldState:
             id=item_data["id"],
             name=item_data["name"],
             category=item_data["category"],
+            base_price=float(item_data["base_price"]),
             essential=bool(item_data.get("essential", False)),
             attributes={
                 key: float(value) for key, value in sorted(item_data.get("attributes", {}).items())
@@ -207,8 +239,12 @@ def world_from_seed_data(data: dict[str, Any]) -> WorldState:
         company_data["id"]: _parse_company(company_data)
         for company_data in sorted(data["companies"], key=lambda entry: entry["id"])
     }
+    labor_pools = {
+        pool_data["id"]: _parse_labor_pool(pool_data)
+        for pool_data in sorted(data["labor_pools"], key=lambda entry: entry["id"])
+    }
     facilities = {
-        facility_data["id"]: _parse_facility(facility_data, recipes)
+        facility_data["id"]: _parse_facility(facility_data, recipes, labor_pools)
         for facility_data in sorted(data["facilities"], key=lambda entry: entry["id"])
     }
 
@@ -226,10 +262,6 @@ def world_from_seed_data(data: dict[str, Any]) -> WorldState:
     institutional_demands = {
         demand_data["id"]: _parse_institutional_demand(demand_data)
         for demand_data in sorted(data["institutional_demands"], key=lambda entry: entry["id"])
-    }
-    labor_pools = {
-        pool_data["id"]: _parse_labor_pool(pool_data)
-        for pool_data in sorted(data["labor_pools"], key=lambda entry: entry["id"])
     }
     background_markets = {
         (market.region_id, market.item_id): market
@@ -301,8 +333,10 @@ def validate_world(world: WorldState) -> None:
                 raise ValueError(
                     f"Recipe {recipe.id} references unknown input item {recipe_input.item_id}"
                 )
-        if recipe.labor_pool_id not in world.labor_pools:
-            raise ValueError(f"Recipe {recipe.id} references unknown labor pool {recipe.labor_pool_id}")
+        if not any(pool.name == recipe.labor_pool_id for pool in world.labor_pools.values()):
+            raise ValueError(
+                f"Recipe {recipe.id} references unknown labor pool name {recipe.labor_pool_id}"
+            )
 
     if "bread" not in world.items or "work_boots" not in world.items:
         raise ValueError("Seed world must contain bread and work_boots items.")

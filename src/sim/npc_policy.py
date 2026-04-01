@@ -85,7 +85,7 @@ def estimate_unit_cost(
         inventory = world.inventory_for(company.id, recipe_input.item_id)
         reference_cost = inventory.average_cost or world.items[recipe_input.item_id].base_price
         input_cost += reference_cost * recipe_input.quantity
-    labor_pool = world.labor_pools[recipe.labor_pool_id]
+    labor_pool = world.labor_pools[facility.labor_pool_id]
     labor_cost = recipe.labor_hours * labor_pool.wage_rate * labor_pool.wage_index
     fixed_cost = facility.operating_cost + recipe.fixed_cost
     return (input_cost + labor_cost + fixed_cost) / max(recipe.output_quantity, 1.0)

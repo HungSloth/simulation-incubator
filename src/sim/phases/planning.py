@@ -97,7 +97,7 @@ def plan_company_operations(world: WorldState, config: SimulationConfig, rng: ra
             if desired_batches <= 0:
                 continue
 
-            labor_pool = world.labor_pools[recipe.labor_pool_id]
+            labor_pool = world.labor_pools[facility.labor_pool_id]
             labor_capacity_batches = int(
                 max(0.0, labor_pool.available_hours - labor_pool.reserved_hours) // max(recipe.labor_hours, 1.0)
             )

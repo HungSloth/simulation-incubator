@@ -90,6 +90,8 @@ class Company:
     last_epoch_profit: float = 0.0
     last_epoch_revenue: float = 0.0
     last_epoch_cost: float = 0.0
+    last_epoch_units_sold: dict[str, float] = field(default_factory=dict)
+    price_memory: dict[str, float] = field(default_factory=dict)
 
 
 @dataclass(slots=True)
@@ -110,6 +112,7 @@ class SellOffer:
     quantity_available: float
     price: float
     attributes: dict[str, float] = field(default_factory=dict)
+    quantity_initial: float = 0.0
 
 
 @dataclass(slots=True)
@@ -154,6 +157,7 @@ class BackgroundMarket:
     min_local_supply: float
     target_inventory: float
     export_cap: float
+    import_cap: float = 0.0
     critical: bool = False
 
 
@@ -185,8 +189,10 @@ class EpochMetrics:
     work_boots_avg_price: float
     bread_fill_rate: float
     work_boots_fill_rate: float
+    flour_fill_rate: float
     bread_inventory: float
     work_boots_inventory: float
+    flour_inventory: float
     solvent_firms: int
     distressed_firms: int
     inactive_firms: int
@@ -195,17 +201,31 @@ class EpochMetrics:
     labor_utilization_avg: float
     bread_units_produced: float
     work_boots_units_produced: float
+    flour_units_produced: float
     bread_units_sold: float
     work_boots_units_sold: float
+    flour_units_sold: float
+
+
+@dataclass(slots=True)
+class StabilityCheck:
+    name: str
+    passed: bool
+    observed: float
+    threshold: float
+    direction: str
 
 
 @dataclass(slots=True)
 class EpochAccounting:
     company_revenue: dict[str, float] = field(default_factory=dict)
     company_costs: dict[str, float] = field(default_factory=dict)
+    company_cash_support: dict[str, float] = field(default_factory=dict)
     labor_hours_used: dict[str, float] = field(default_factory=dict)
     item_produced: dict[str, float] = field(default_factory=dict)
     item_sold: dict[str, float] = field(default_factory=dict)
+    offers_posted: dict[tuple[str, str], float] = field(default_factory=dict)
+    sales_by_company_item: dict[tuple[str, str], float] = field(default_factory=dict)
     unmet_demand: dict[str, float] = field(default_factory=dict)
     fulfilled_demand: dict[str, float] = field(default_factory=dict)
     demand_total: dict[str, float] = field(default_factory=dict)
@@ -213,6 +233,10 @@ class EpochAccounting:
     exports_used: dict[str, float] = field(default_factory=dict)
     price_observations: dict[str, list[float]] = field(default_factory=dict)
     production_inputs_consumed: dict[str, float] = field(default_factory=dict)
+    previous_epoch_shortages: dict[str, int] = field(default_factory=dict)
+    price_observations_by_region_item: dict[tuple[str, str], list[float]] = field(default_factory=dict)
+    facility_outputs: dict[str, dict[str, float]] = field(default_factory=dict)
+    region_sales: dict[tuple[str, str], float] = field(default_factory=dict)
 
 
 @dataclass(slots=True)
@@ -238,12 +262,16 @@ class WorldState:
     last_epoch_prices: dict[tuple[str, str], float] = field(default_factory=dict)
     market_health: dict[tuple[str, str], float] = field(default_factory=dict)
     accounting: EpochAccounting = field(default_factory=EpochAccounting)
+    metrics_history: list[EpochMetrics] = field(default_factory=list)
 
     def inventory_for(self, owner_id: str, item_id: str) -> InventoryBalance:
         key = (owner_id, item_id)
         if key not in self.inventories:
             self.inventories[key] = InventoryBalance(owner_id=owner_id, item_id=item_id)
         return self.inventories[key]
+
+    def reset_accounting(self) -> None:
+        self.accounting = EpochAccounting()
 
 
 @dataclass(slots=True)
@@ -253,6 +281,7 @@ class SimulationResult:
     events: list[SimEvent]
     snapshots: list[dict[str, Any]]
     stability_report: dict[str, Any]
+    history: list[dict[str, Any]] = field(default_factory=list)
 
 
 def dataclass_to_dict(value: Any) -> Any:
